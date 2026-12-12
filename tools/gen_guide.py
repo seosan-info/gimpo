@@ -1742,8 +1742,9 @@ def _routes_sections(bus, site_name=""):
             link = (f'<a href="{esc(url)}" target="_blank" rel="nofollow noopener">{esc(book_label.get(r.get("book"), "예매"))} 예매</a>'
                     if url else "")
             rows.append([r.get("dest"), r.get("kind"), r.get("dur"), r.get("fare"), when, link, r.get("note")])
-        secs.append(("시외·고속·공항·기차 노선",
-                     "동탄역·병점역·수원역·수원터미널에서 출발하는 노선입니다. 요금은 2026년 10월 1일 인상 값을 반영한 참고값이며, 실제 좌석·등급·요금은 예매처에서 날짜와 시간을 골라 확인하세요.",
+        lead = (f"{site_name or '이 지역'}에서 나가는 시외·고속·공항·기차 노선입니다. "
+                "요금과 출발 시각은 예매처에서 날짜와 시간을 골라 확인하세요.")
+        secs.append(("시외·고속·공항·기차 노선", lead,
                      _table(["행선지", "구분", "소요", "요금", "출발 시각", "예매", "비고"], rows, raw_cols=(6,))))
     elif tr:
         rows = []
