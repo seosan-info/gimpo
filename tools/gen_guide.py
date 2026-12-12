@@ -625,6 +625,7 @@ th,td{padding:7px 9px;border-bottom:1px solid var(--line2);text-align:left;verti
 th{background:#fafbf8;font-size:12px;color:var(--ink2)}
 td.w{white-space:normal;min-width:120px}
 td.cell{white-space:normal;overflow-wrap:anywhere}
+td.cell.num{white-space:nowrap}
 .sum{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}
 .sum li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px}
 .sum b{color:var(--gold)}
@@ -1638,10 +1639,12 @@ def _table(headers, rows, cls="", raw_cols=()):
     for r in rows:
         cells = []
         for ci, v in enumerate(r, 1):
+            # 시각·숫자만 든 칸은 줄바꿈하지 않는다(05:30 이 '05:3 / 0' 으로 갈라지지 않게)
+            num = " num" if isinstance(v, str) and re.fullmatch(r"\d{1,2}:\d{2}", v.strip()) else ""
             if ci in raw_cols:
-                cells.append(f'<td class="cell">{v if v not in (None, "") else "-"}</td>')
+                cells.append(f'<td class="cell{num}">{v if v not in (None, "") else "-"}</td>')
             else:
-                cells.append(f'<td class="cell">{esc(v)}</td>' if v not in (None, "") else '<td class="cell">-</td>')
+                cells.append(f'<td class="cell{num}">{esc(v)}</td>' if v not in (None, "") else f'<td class="cell{num}">-</td>')
         out.append("<tr>" + "".join(cells) + "</tr>")
     out.append("</tbody></table></div>")
     return "\n".join(out)
