@@ -1869,7 +1869,7 @@ const TIERS = [
   { id:'clinic',  label:'🏥 병의원·약국',  sm:'🏥 병의원·약국',   icon:'medical', cat:'clinic', cats:['clinic','pharm'],
     subs:[['night','🌙 야간진료'],['holiday','🗓 일·공휴일 진료'],['소아청소년과','소아청소년과'],['내과·가정의학과','내과·가정의학과'],['이비인후과','이비인후과'],
           ['정형외과·외과','정형외과·외과'],['산부인과','산부인과'],['피부과·비뇨기과·신경과','피부과·비뇨기과·신경과'],
-          ['일반의원','일반의원'],['치과','치과'],['한의원·한방','한의원·한방'],['안과·기타 전문과','안과·기타'],['종합병원·응급','종합병원·응급'],['병원·요양병원','병원·요양병원'],['약국','약국']] },
+          ['일반의원','일반의원'],['치과','치과'],['한의원·한방','한의원·한방'],['안과·기타','안과·기타'],['종합병원·응급','종합병원·응급'],['병원·요양병원','병원·요양병원'],['약국','약국']] },
   { id:'mart',    label:'🛒 마트·편의',    sm:'🛒 마트·편의',   icon:'mart', cat:'mart',
     subs:[['대형마트·슈퍼','대형마트·슈퍼'],['동네마트·식자재','동네마트·식자재'],['전통시장','전통시장'],['편의점','편의점'],['생활·편의','생활·편의']] },
   { id:'fitness', label:'💪 운동·체육',    sm:'💪 운동·체육',   icon:'fitness', cat:'fit',
@@ -2133,7 +2133,7 @@ function evMatch(e, m){
   if (m !== 'all' && evMonthsOf(e).indexOf(m) < 0) return false;
   return true;
 }
-const EV_SUBS = ['축제·행사', '공연'];
+const EV_SUBS = ['축제·행사', '공연', '전시'];
 function evSubMatch(e, t){ return t === 'all' || e.tlabel === t; }
 /* 소분류 칩 숫자 — 지금 고른 달(state.evm) 기준 */
 function evSubCount(t){ return EVENTS.filter(e => evSubMatch(e, t) && evMatch(e, state.evm)).length; }
